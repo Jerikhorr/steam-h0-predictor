@@ -1,0 +1,179 @@
+{
+  "dataset_rows": 89618,
+  "train_rows": 55028,
+  "val_rows": 12735,
+  "test_rows": 21855,
+  "optimal_threshold": 0.5039,
+  "optuna_best_val_pr_auc": 0.5797,
+  "optuna_best_params": {
+    "learning_rate": 0.03554695847420679,
+    "max_iter": 275,
+    "max_leaf_nodes": 49,
+    "min_samples_leaf": 93,
+    "l2_regularization": 0.045272246379029685,
+    "class_weight": null
+  },
+  "classification_test": [
+    {
+      "Model": "Logistic Regression (t=0.50)",
+      "Accuracy": 0.8724319377716769,
+      "Precision (Hit)": 0.1590128084973446,
+      "Recall (Hit)": 0.8413223140495868,
+      "F1-Score": 0.2674724119810825,
+      "ROC-AUC": 0.931210422946038,
+      "PR-AUC": 0.38925903527182026,
+      "Brier": 0.0910872230116892
+    },
+    {
+      "Model": "Random Forest (t=0.50)",
+      "Accuracy": 0.9233127430793868,
+      "Precision (Hit)": 0.21286863270777479,
+      "Recall (Hit)": 0.656198347107438,
+      "F1-Score": 0.3214574898785425,
+      "ROC-AUC": 0.9249672338356832,
+      "PR-AUC": 0.3563272917246727,
+      "Brier": 0.061472771624824556
+    },
+    {
+      "Model": "HistGB (Baseline) (t=0.50)",
+      "Accuracy": 0.8963166323495767,
+      "Precision (Hit)": 0.18385991625428244,
+      "Recall (Hit)": 0.7983471074380165,
+      "F1-Score": 0.2988861386138614,
+      "ROC-AUC": 0.9379692367525523,
+      "PR-AUC": 0.46316839951537536,
+      "Brier": 0.07299136323969263
+    },
+    {
+      "Model": "HistGB (Optuna) (t*=0.50)",
+      "Accuracy": 0.9734156943491192,
+      "Precision (Hit)": 0.524896265560166,
+      "Recall (Hit)": 0.41818181818181815,
+      "F1-Score": 0.46550137994480223,
+      "ROC-AUC": 0.940048381137579,
+      "PR-AUC": 0.4751296678567161,
+      "Brier": 0.02152469142930676
+    },
+    {
+      "Model": "Neural Network Keras (t*=0.83)",
+      "Accuracy": 0.9626172500571951,
+      "Precision (Hit)": 0.36977886977886976,
+      "Recall (Hit)": 0.4975206611570248,
+      "F1-Score": 0.42424242424242425,
+      "ROC-AUC": 0.9358764803111327,
+      "PR-AUC": 0.4435109208355419,
+      "Brier": 0.08011417090892792
+    }
+  ],
+  "regression_test": [
+    {
+      "Model Regresi": "Linear Regression (Modul 8)",
+      "MAE (log scale)": 1.3534,
+      "RMSE (log scale)": 1.659,
+      "R2 Score": 0.3427
+    },
+    {
+      "Model Regresi": "HistGradientBoostingRegressor",
+      "MAE (log scale)": 0.989,
+      "RMSE (log scale)": 1.3844,
+      "R2 Score": 0.5423
+    },
+    {
+      "Model Regresi": "Neural Network Keras Regressor (Modul 12)",
+      "MAE (log scale)": 0.8994,
+      "RMSE (log scale)": 1.3131,
+      "R2 Score": 0.5882
+    }
+  ],
+  "ablation": [
+    {
+      "Konfigurasi Fitur": "Dengan Soft-Leakage (dlc + discount + year)",
+      "Temporal Test ROC-AUC": "94.43%",
+      "Temporal Test PR-AUC": "48.31%"
+    },
+    {
+      "Konfigurasi Fitur": "Strict H-0 (Tabular + NLP)",
+      "Temporal Test ROC-AUC": "93.74%",
+      "Temporal Test PR-AUC": "45.89%"
+    },
+    {
+      "Konfigurasi Fitur": "Strict H-0 (Tabular Only, Tanpa NLP)",
+      "Temporal Test ROC-AUC": "93.94%",
+      "Temporal Test PR-AUC": "47.57%"
+    }
+  ],
+  "smote_experiment": [
+    {
+      "Strategi Imbalance": "HistGB Raw (Tanpa SMOTE / Weight)",
+      "Val ROC-AUC": "94.49%",
+      "Val PR-AUC": "56.79%",
+      "Val F1 (@0.50)": "52.75%"
+    },
+    {
+      "Strategi Imbalance": "HistGB + class_weight='balanced'",
+      "Val ROC-AUC": "94.63%",
+      "Val PR-AUC": "56.16%",
+      "Val F1 (@0.50)": "38.67%"
+    },
+    {
+      "Strategi Imbalance": "HistGB + SMOTE (Modul 11)",
+      "Val ROC-AUC": "94.69%",
+      "Val PR-AUC": "57.17%",
+      "Val F1 (@0.50)": "53.03%"
+    }
+  ],
+  "cluster_profiles": [
+    {
+      "cluster_id": 0,
+      "total_games": 20760,
+      "share_pct": 23.16498917628155,
+      "hit_rate_pct": 15.472061657032754,
+      "median_price": 9.99,
+      "mean_price": 12.529566955684007,
+      "mean_langs": 15.317870905587668,
+      "median_ach": 21.0,
+      "top_genre": "Action",
+      "top_mode": "Singleplayer",
+      "persona": "Global Multilingual / AA-Tier ($10, 15 lang)"
+    },
+    {
+      "cluster_id": 3,
+      "total_games": 12385,
+      "share_pct": 13.81976835010824,
+      "hit_rate_pct": 10.803391199031086,
+      "median_price": 4.99,
+      "mean_price": 7.640254339927331,
+      "mean_langs": 3.739927331449334,
+      "median_ach": 16.0,
+      "top_genre": "Action",
+      "top_mode": "Singleplayer",
+      "persona": "Budget Solo Action ($5)"
+    },
+    {
+      "cluster_id": 2,
+      "total_games": 10044,
+      "share_pct": 11.207569907831017,
+      "hit_rate_pct": 2.548785344484269,
+      "median_price": 4.99,
+      "mean_price": 7.648891875746714,
+      "mean_langs": 3.507068896853843,
+      "median_ach": 0.0,
+      "top_genre": "Casual",
+      "top_mode": "Singleplayer",
+      "persona": "Budget Solo Casual ($5)"
+    },
+    {
+      "cluster_id": 1,
+      "total_games": 46429,
+      "share_pct": 51.80767256577919,
+      "hit_rate_pct": 1.8199832001550755,
+      "median_price": 2.99,
+      "mean_price": 4.814015593702212,
+      "mean_langs": 1.511426048374938,
+      "median_ach": 0.0,
+      "top_genre": "Action",
+      "top_mode": "Singleplayer",
+      "persona": "Budget Solo Action ($3)"
+    }
+  ]
+}
