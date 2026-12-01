@@ -53,21 +53,11 @@
       "ROC-AUC": 0.940048381137579,
       "PR-AUC": 0.4751296678567161,
       "Brier": 0.02152469142930676
-    },
-    {
-      "Model": "Neural Network Keras (t*=0.83)",
-      "Accuracy": 0.9626172500571951,
-      "Precision (Hit)": 0.36977886977886976,
-      "Recall (Hit)": 0.4975206611570248,
-      "F1-Score": 0.42424242424242425,
-      "ROC-AUC": 0.9358764803111327,
-      "PR-AUC": 0.4435109208355419,
-      "Brier": 0.08011417090892792
     }
   ],
   "regression_test": [
     {
-      "Model Regresi": "Linear Regression (Modul 8)",
+      "Model Regresi": "Linear Regression",
       "MAE (log scale)": 1.3534,
       "RMSE (log scale)": 1.659,
       "R2 Score": 0.3427
@@ -77,12 +67,6 @@
       "MAE (log scale)": 0.989,
       "RMSE (log scale)": 1.3844,
       "R2 Score": 0.5423
-    },
-    {
-      "Model Regresi": "Neural Network Keras Regressor (Modul 12)",
-      "MAE (log scale)": 0.8994,
-      "RMSE (log scale)": 1.3131,
-      "R2 Score": 0.5882
     }
   ],
   "ablation": [
@@ -116,7 +100,7 @@
       "Val F1 (@0.50)": "38.67%"
     },
     {
-      "Strategi Imbalance": "HistGB + SMOTE (Modul 11)",
+      "Strategi Imbalance": "HistGB + SMOTE (sampling_strategy=0.35)",
       "Val ROC-AUC": "94.69%",
       "Val PR-AUC": "57.17%",
       "Val F1 (@0.50)": "53.03%"
@@ -147,7 +131,7 @@
       "median_ach": 16.0,
       "top_genre": "Action",
       "top_mode": "Singleplayer",
-      "persona": "Budget Solo Action ($5)"
+      "persona": "Polished Budget Action ($5, 16 ach)"
     },
     {
       "cluster_id": 2,
@@ -173,7 +157,7 @@
       "median_ach": 0.0,
       "top_genre": "Action",
       "top_mode": "Singleplayer",
-      "persona": "Budget Solo Action ($3)"
+      "persona": "Micro-Indie Action ($3, 0 ach)"
     }
   ]
 }

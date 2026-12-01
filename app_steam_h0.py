@@ -200,16 +200,16 @@ with tab_bench:
         st.dataframe(pd.DataFrame(metrics["regression_test"]), use_container_width=True, hide_index=True)
 
     g1, g2 = st.columns(2)
-    if os.path.exists(os.path.join(ASSETS_DIR, "06_model_comparison_roc_pr.png")):
-        g1.image(os.path.join(ASSETS_DIR, "06_model_comparison_roc_pr.png"), caption="Kurva ROC & Precision-Recall (2024–2025)")
-    if os.path.exists(os.path.join(ASSETS_DIR, "07_threshold_optimization.png")):
-        g2.image(os.path.join(ASSETS_DIR, "07_threshold_optimization.png"), caption="Optimasi Decision Threshold (Validation 2023)")
+    if os.path.exists(os.path.join(ASSETS_DIR, "05_model_comparison_roc_pr.png")):
+        g1.image(os.path.join(ASSETS_DIR, "05_model_comparison_roc_pr.png"), caption="Kurva ROC & Precision-Recall (2024–2025)")
+    if os.path.exists(os.path.join(ASSETS_DIR, "06_threshold_optimization.png")):
+        g2.image(os.path.join(ASSETS_DIR, "06_threshold_optimization.png"), caption="Optimasi Decision Threshold (Validation 2023)")
 
     g3, g4 = st.columns(2)
-    if os.path.exists(os.path.join(ASSETS_DIR, "05_nn_training_curves.png")):
-        g3.image(os.path.join(ASSETS_DIR, "05_nn_training_curves.png"), caption="Kurva Pelatihan Neural Network (Keras)")
-    if os.path.exists(os.path.join(ASSETS_DIR, "09_permutation_importance.png")):
-        g4.image(os.path.join(ASSETS_DIR, "09_permutation_importance.png"), caption="Permutation Importance Strict H-0")
+    if os.path.exists(os.path.join(ASSETS_DIR, "07_regression_actual_vs_pred.png")):
+        g3.image(os.path.join(ASSETS_DIR, "07_regression_actual_vs_pred.png"), caption="Regresi Skala Ulasan: Aktual vs Prediksi HistGBR")
+    if os.path.exists(os.path.join(ASSETS_DIR, "08_permutation_importance.png")):
+        g4.image(os.path.join(ASSETS_DIR, "08_permutation_importance.png"), caption="Permutation Importance Strict H-0")
 
 with tab_cluster:
     st.subheader("Profil 4 Segmen Pasar Steam (K-Prototypes Mixed Clustering)")
