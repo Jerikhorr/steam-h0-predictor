@@ -78,11 +78,12 @@ with tab_sim:
         dev_prev = c7.number_input("Rilis Sebelumnya (Developer)", min_value=0, max_value=200, value=2)
         pub_prev = c8.number_input("Rilis Sebelumnya (Publisher)", min_value=0, max_value=500, value=4)
 
-        p1, p2, p3, p4 = st.columns(4)
+        p1, p2, p3, p4, p5 = st.columns(5)
         win = p1.checkbox("Windows", value=True)
         mac = p2.checkbox("Mac", value=False)
         lin = p3.checkbox("Linux", value=False)
-        ctrl = p4.checkbox("Controller Support", value=True)
+        ctrl = p4.checkbox("Controller", value=True)
+        cloud = p5.checkbox("Steam Cloud", value=True)
 
         selected_tags = st.multiselect(
             "Tag Komunitas Pra-Rilis",
@@ -119,7 +120,7 @@ with tab_sim:
         inp["name_length"] = float(len(title))
         inp["name_word_count"] = float(len(title.split()))
         inp["has_achievements_cat"] = 1.0 if achievements > 0 else 0.0
-        inp["has_cloud_cat"] = 1.0
+        inp["has_cloud_cat"] = 1.0 if cloud else 0.0
         inp["has_controller_cat"] = 1.0 if ctrl else 0.0
         inp["is_singleplayer"] = 1.0 if mode_choice == "Singleplayer" else 0.0
         inp["is_multiplayer"] = 1.0 if mode_choice in ["Multiplayer", "Co-op"] else 0.0
