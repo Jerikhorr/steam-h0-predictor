@@ -78,12 +78,19 @@ with tab_sim:
         dev_prev = c7.number_input("Rilis Sebelumnya (Developer)", min_value=0, max_value=200, value=2)
         pub_prev = c8.number_input("Rilis Sebelumnya (Publisher)", min_value=0, max_value=500, value=4)
 
-        p1, p2, p3, p4, p5 = st.columns(5)
+        st.caption("Platform & Dukungan Perangkat")
+        p1, p2, p3, p4 = st.columns(4)
         win = p1.checkbox("Windows", value=True)
         mac = p2.checkbox("Mac", value=False)
         lin = p3.checkbox("Linux", value=False)
-        ctrl = p4.checkbox("Controller", value=True)
-        cloud = p5.checkbox("Steam Cloud", value=True)
+        ctrl = p4.checkbox("Controller Support", value=True)
+
+        st.caption("Fitur Ekosistem Toko Steam")
+        cloud = st.checkbox(
+            "Steam Cloud Save",
+            value=True,
+            help="Auto-save progres game ke server Steam (fitur kategori Steam berpengaruh ke-4 di model).",
+        )
 
         selected_tags = st.multiselect(
             "Tag Komunitas Pra-Rilis",
